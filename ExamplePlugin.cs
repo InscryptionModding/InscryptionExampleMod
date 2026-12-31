@@ -11,18 +11,16 @@ using HarmonyLib;
 using UnityEngine;
 using APIPlugin;
 
-namespace CardLoaderMod
+namespace APIExampleMod
 {
     [BepInPlugin(PluginGuid, PluginName, PluginVersion)]
     [BepInDependency("cyantist.inscryption.api", BepInDependency.DependencyFlags.HardDependency)]
-    public class Plugin : BaseUnityPlugin
-    {
-        private const string PluginGuid = "cyantist.inscryption.customcardexample";
-        private const string PluginName = "CustomCardModExample";
-        private const string PluginVersion = "1.0.0.0";
+    public class ExamplePlugin : BaseUnityPlugin {
+        public const string PluginGuid = "cyantist.inscryption.apiexamplemod";
+        private const string PluginName = "API Example Mod";
+        private const string PluginVersion = "1.0.0";
 
-        private void Awake()
-        {
+        private void Awake() {
             Logger.LogInfo($"Loaded {PluginName}!");
 
             AddBears();
@@ -115,5 +113,4 @@ namespace CardLoaderMod
           		}
       	}
     }
-
 }

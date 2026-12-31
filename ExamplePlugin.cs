@@ -1,15 +1,7 @@
 using BepInEx;
-using BepInEx.Logging;
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Reflection;
-using System.Linq;
-using System.IO;
 using DiskCardGame;
-using HarmonyLib;
+using System.Collections.Generic;
 using UnityEngine;
-using APIPlugin;
 
 namespace APIExampleMod
 {
@@ -18,7 +10,7 @@ namespace APIExampleMod
     public class ExamplePlugin : BaseUnityPlugin {
         public const string PluginGuid = "cyantist.inscryption.apiexamplemod";
         private const string PluginName = "API Example Mod";
-        private const string PluginVersion = "1.0.0";
+        private const string PluginVersion = "2.0.0";
 
         private void Awake() {
             Logger.LogInfo($"Loaded {PluginName}!");

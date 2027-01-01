@@ -12,7 +12,7 @@ internal class ExampleStartingDeck {
         StarterDeckManager.New(
             pluginGuid: ExamplePlugin.PluginGuid,
             title: "Example Deck",
-            TextureHelper.GetImageAsTexture("deck_icon.png"),
+            TextureHelper.GetImageAsTexture("deck_icon.png", ExamplePlugin.Asm),
             new string[] {
                 "Squirrel",
                 "api_example_mod_pressure_bot",

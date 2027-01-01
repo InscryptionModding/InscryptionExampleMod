@@ -1,6 +1,4 @@
-using DiskCardGame;
 using InscryptionAPI.Card;
-
 namespace APIExampleMod.Cards;
 
 // partial classes are useful for splitting a single class across multiple files
@@ -17,6 +15,7 @@ internal partial class Cards {
             .SetBloodCost(3) // costs 3 Blood to play
             .SetCardTemple(CardTemple.Nature) // shows up in Act 1
             .SetRare() // is a Rare card
+            .SetPortraitAndEmission("eightfuckingbears.png", "eightfuckingbears_emission.png", ExamplePlugin.Asm)
             .SetOnePerDeck(); // can only have one copy of this card in your deck at once
     }
 }

@@ -22,25 +22,19 @@ namespace APIExampleMod
             // use to retrieve embedded resources
             Asm = Assembly.GetExecutingAssembly();
 
-            AddCards();
+            // add sigils before cards so our static references are properly initialised
             AddAbilities();
 
-            ChangeWolf();
+            AddCards();
 
             Logger.LogInfo($"Loaded {PluginName}!");
         }
 
-        private void AddCards() {
-            AccessTools.GetDeclaredMethods(typeof(Cards.Cards)).ForEach(mi => mi.Invoke(this, null));
-        }
         private void AddAbilities() {
             AccessTools.GetDeclaredMethods(typeof(Abilities.Abilities)).ForEach(mi => mi.Invoke(this, null));
         }
-
-        private void ChangeWolf()
-        {
-          List<Ability> abilities = new List<Ability> {NewTestAbility.ability};
-          new CustomCard("Wolf") {baseAttack=10, abilities=abilities};
+        private void AddCards() {
+            AccessTools.GetDeclaredMethods(typeof(Cards.Cards)).ForEach(mi => mi.Invoke(this, null));
         }
     }
 }

@@ -1,5 +1,6 @@
 using BepInEx;
 using DiskCardGame;
+using HarmonyLib;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -12,12 +13,19 @@ namespace APIExampleMod
         private const string PluginName = "API Example Mod";
         private const string PluginVersion = "2.0.0";
 
+        internal const string PluginPrefix = "api_example_mod";
+
         private void Awake() {
             Logger.LogInfo($"Loaded {PluginName}!");
 
-            AddBears();
+            AddCards();
+
             AddAbility();
             ChangeWolf();
+        }
+
+        private void AddCards() {
+            AccessTools.GetDeclaredMethods(typeof(Cards.Cards)).ForEach(mi => mi.Invoke(this, null));
         }
 
         private void AddBears()

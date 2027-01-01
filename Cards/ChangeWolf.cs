@@ -3,8 +3,8 @@ using InscryptionAPI.Card;
 using System.Collections.Generic;
 
 namespace APIExampleMod.Cards {
-    internal partial class Cards {
-        public void ChangeWolf() {
+    internal partial class NewCards {
+        public static void ChangeWolf() {
             // add hook to CardManager event to modify the Wolf card
             CardManager.ModifyCardList += delegate (List<CardInfo> allCardsCopy) {
                 CardInfo info = allCardsCopy.Find(x => x.name == "Wolf");

@@ -37,8 +37,8 @@ namespace APIExampleMod.Abilities {
         }
     }
 
-    internal partial class Abilities {
-        public void AddPiggyBankOnPlay() {
+    internal partial class NewAbilities {
+        public static void AddPiggyBankOnPlay() {
             PiggyBankOnPlay.ID = AbilityManager.New(
                 guid: ExamplePlugin.PluginGuid,
                 rulebookName: "Piggy Bank Bearer",

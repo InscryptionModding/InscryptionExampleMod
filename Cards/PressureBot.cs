@@ -3,8 +3,8 @@ namespace APIExampleMod.Cards;
 
 // partial classes are useful for splitting a single class across multiple files
 // rather than having all the code be written in a single, uber-long file
-internal partial class Cards {
-    public void AddPressureBot() {
+internal partial class NewCards {
+    public static void AddPressureBot() {
         CardManager.New(
             modPrefix: ExamplePlugin.PluginPrefix, // prefix used to prevent name conflicts between mods
             name: "pressure_bot", // internal name used by the game

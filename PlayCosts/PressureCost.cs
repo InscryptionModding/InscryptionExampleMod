@@ -28,7 +28,10 @@ public class PressureCost : CustomCardCost {
     // if you try to play card that costs Pressure and you don't have enough,
     // the current Scrybe will say this to inform you
     public override string CostUnsatisfiedHint(int cardCost, PlayableCard playableCard) {
-        return "You need " + cardCost + " units of pressure to play this card, but you only have " + PressureResourceManager.Instance.PlayerPressure + " units.";
+        if (PressureResourceManager.Instance.PlayerPressure == 0) {
+            return "You need to wait for the pressure to build up.";
+        }
+        return "You need " + cardCost + " units of pressure to play this card, but you only have " + PressureResourceManager.Instance.PlayerPressure;
     }
 
     public override int CostStatPointValue(int cardCost, PlayableCard playableCard) {

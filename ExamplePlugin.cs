@@ -22,6 +22,8 @@ namespace APIExampleMod
             // use to retrieve embedded resources
             Asm = Assembly.GetExecutingAssembly();
 
+            PlayCosts.PressureCost.AddPressureCost();
+
             // add sigils before cards so our static references are properly initialised
             AddAbilities();
 

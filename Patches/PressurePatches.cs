@@ -5,6 +5,8 @@ using System.Collections;
 
 namespace APIExampleMod.Patches;
 
+// tag this class so the patcher will know to look for it
+[HarmonyPatch]
 internal static class PressurePatches {
     [HarmonyPostfix, HarmonyPatch(typeof(TurnManager), nameof(TurnManager.SetupPhase))]
     private static IEnumerator AddPressureResourceManagerAndInvokeSetup(IEnumerator __result, TurnManager __instance) {

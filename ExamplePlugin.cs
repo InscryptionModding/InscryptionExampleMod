@@ -1,3 +1,6 @@
+using APIExampleMod.Abilities;
+using APIExampleMod.Cards;
+using APIExampleMod.PlayCosts;
 using BepInEx;
 using DiskCardGame;
 using HarmonyLib;
@@ -17,26 +20,32 @@ namespace APIExampleMod
 
         internal const string PluginPrefix = "api_example_mod";
         internal static Assembly Asm;
+        internal static readonly Harmony HarmonyInstance = new(PluginGuid); // for patching
 
         private void Awake() {
             // use to retrieve embedded resources
             Asm = Assembly.GetExecutingAssembly();
 
-            PlayCosts.PressureCost.AddPressureCost();
+            HarmonyInstance.PatchAll(Asm);
+
+            PressureCost.AddPressureCost();
 
             // add sigils before cards so our static references are properly initialised
             AddAbilities();
-
             AddCards();
+
+            StarterDecks.ExampleStartingDeck.Add();
 
             Logger.LogInfo($"Loaded {PluginName}!");
         }
 
         private void AddAbilities() {
-            AccessTools.GetDeclaredMethods(typeof(Abilities.Abilities)).ForEach(mi => mi.Invoke(this, null));
+            NewAbilities.AddPiggyBankOnPlay();
         }
         private void AddCards() {
-            AccessTools.GetDeclaredMethods(typeof(Cards.Cards)).ForEach(mi => mi.Invoke(this, null));
+            NewCards.AddBears();
+            NewCards.AddPressureBot();
+            NewCards.ChangeWolf();
         }
     }
 }
